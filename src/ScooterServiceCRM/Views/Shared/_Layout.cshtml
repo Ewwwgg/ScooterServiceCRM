@@ -1,0 +1,31 @@
+@{
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    var nav = new[] { ("Dashboard","Дашборд","◈"), ("Clients","Клієнти","♙"), ("Scooters","Самокати","⬡"), ("Requests","Сервісні заявки","▤") };
+}
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ViewData["Title"] · ScooterServiceCRM</title>
+<link rel="stylesheet" href="~/site.css" asp-append-version="true">
+</head>
+<body><div class="shell">
+<aside class="sidebar">
+<a class="brand" asp-controller="Dashboard" asp-action="Index"><span class="logo">S</span><span> Scooter<span class="brand-accent">Service</span><small>Майстерня · CRM</small></span></a>
+<nav aria-label="Основна навігація"><span class="nav-label">РОБОЧИЙ ПРОСТІР</span>
+@foreach (var item in nav)
+{
+<a class="nav-link @(current == item.Item1 ? "selected" : "")" aria-current="@(current == item.Item1 ? "page" : null)" asp-controller="@item.Item1" asp-action="Index"><span aria-hidden="true">@item.Item3</span>@item.Item2</a>
+}
+</nav><div class="sidefoot"><span class="online-dot"></span> Навчальне середовище</div>
+</aside>
+<div class="workspace">
+<header class="topbar"><span>Робочий простір <span class="crumb">/</span> @ViewData["Title"]</span><span class="top-tag"><span class="online-dot"></span> IT STEP</span></header>
+<main id="content">
+@if (TempData["Notice"] is string notice) { <div class="notice" role="status">@notice</div> }
+@if (TempData["Problem"] is string problem) { <div class="notice danger" role="alert">@problem</div> }
+@RenderBody()
+</main>
+<footer class="footer">ScooterServiceCRM <span>Навчальний проєкт IT STEP</span></footer>
+</div></div></body></html>

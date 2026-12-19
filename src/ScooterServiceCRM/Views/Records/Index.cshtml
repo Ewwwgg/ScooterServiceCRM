@@ -1,0 +1,27 @@
+@model IEnumerable<IRecord>
+@{
+    var section = (string)ViewData["Section"]!;
+    var name = ViewContext.RouteData.Values["controller"]?.ToString();
+    ViewData["Title"] = section;
+    var text = name switch { "Clients" => ("02 / ДОВІДНИК", "Контакти власників електросамокатів."), "Scooters" => ("03 / РЕСУРСИ", "Моделі, власники й поточний стан самокатів."), _ => ("04 / РЕМОНТ", "Роботи, статуси та вартість обслуговування.") };
+}
+<section class="page-head"><div><p class="eyebrow">@text.Item1</p><h1>@(section)</h1><p>@text.Item2</p></div><a class="button primary" asp-action="Create">＋ @ViewData["NewTitle"]</a></section>
+<section class="panel"><div class="panel-head"><div><h2>Усі записи</h2><p>Кількість: @Model.Count()</p></div></div>
+@if (!Model.Any()) { <p class="empty">Поки що записів немає.</p> }
+else {
+<div class="table-wrap"><table><thead><tr>
+@if (name == "Clients"){ <th>Ім’я та прізвище</th><th>Телефон</th><th>Електронна пошта</th> }
+else if (name == "Scooters"){ <th>Модель</th><th>Серійний номер</th><th>Власник</th><th>Статус</th> }
+else { <th>Роботи</th><th>Самокат</th><th>Статус</th><th>Ціна</th> }
+<th>Дії</th></tr></thead><tbody>
+@foreach (var row in Model)
+{
+<tr data-record-id="@row.Id"><td><a asp-action="Details" asp-route-id="@row.Id">@row.Title()</a><small>#@row.Id</small></td>
+@if (row is Client c){ <td>@(c.Phone ?? "—")</td><td>@(c.Email ?? "—")</td> }
+else if (row is Scooter s){ <td><code>@s.Serial</code></td><td>@s.Client?.Name</td><td><span class="badge @s.Status">@s.Status.Label()</span></td> }
+else if (row is ServiceRequest r){ <td>@r.Scooter?.Model</td><td><span class="badge @r.Status">@r.Status.Label()</span></td><td class="money">@r.Price.Money()</td> }
+<td><div class="actions"><a class="button mini" asp-action="Edit" asp-route-id="@row.Id">Змінити</a><a class="button mini remove" asp-action="Delete" asp-route-id="@row.Id">Видалити</a></div></td></tr>
+}
+</tbody></table></div>
+}
+</section>

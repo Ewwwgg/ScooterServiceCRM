@@ -1,0 +1,17 @@
+@model ScooterServiceCRM.Controllers.DashboardPage
+@{ ViewData["Title"] = "Дашборд"; }
+<section class="page-head"><div><p class="eyebrow">01 / ОГЛЯД МАЙСТЕРНІ</p><h1>Дашборд керівника</h1><p>Ключові показники майстерні та останні сервісні заявки.</p></div><a class="button primary" asp-controller="Requests" asp-action="Create">＋ Створити заявку</a></section>
+<div class="kpis">
+<article class="metric"><span class="metric-icon blue" aria-hidden="true">♙</span><p>Клієнти</p><strong id="client-count">@Model.Totals.Clients</strong><small>Усі клієнти в базі</small></article>
+<article class="metric"><span class="metric-icon amber" aria-hidden="true">⬡</span><p>Самокати у ремонті</p><strong id="repair-count">@Model.Totals.InRepair</strong><small>Зі статусом «У ремонті»</small></article>
+<article class="metric"><span class="metric-icon teal" aria-hidden="true">₴</span><p>Сума усіх заявок</p><strong id="request-total">@Model.Totals.RequestTotal.Money()</strong><small>Вартість усіх заявок незалежно від статусу</small></article>
+</div>
+<section class="panel"><div class="panel-head"><div><h2>Останні заявки</h2><p>П’ять останніх записів за порядком створення.</p></div><a class="link" asp-controller="Requests" asp-action="Index">Усі заявки →</a></div>
+@if (Model.Recent.Count == 0) { <p class="empty">Заявок поки немає.</p> }
+else { <div class="table-wrap"><table><thead><tr><th>Заявка</th><th>Самокат</th><th>Статус</th><th>Вартість</th></tr></thead><tbody>
+@foreach (var r in Model.Recent)
+{
+<tr><td><a asp-controller="Requests" asp-action="Details" asp-route-id="@r.Id">@r.Description</a><small>#@r.Id</small></td><td>@r.Scooter?.Model</td><td><span class="badge @r.Status">@r.Status.Label()</span></td><td class="money">@r.Price.Money()</td></tr>
+}
+</tbody></table></div> }
+</section>

@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+.env
+.env.*
+!.env.example
+*.user
+*.zip
+artifacts/
+node_modules/
+playwright-report/
+TestResults/
+appsettings.Local.json

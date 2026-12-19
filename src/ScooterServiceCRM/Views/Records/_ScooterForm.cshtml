@@ -1,0 +1,5 @@
+@model Scooter
+<div class="field"><label asp-for="Model"></label><input asp-for="Model" required><span asp-validation-for="Model"></span></div>
+<div class="field"><label asp-for="Serial"></label><input asp-for="Serial" required><span asp-validation-for="Serial"></span></div>
+<div class="field"><label asp-for="ClientId"></label><select asp-for="ClientId" asp-items="@((SelectList)ViewData["Clients"]!)" required><option value="">Оберіть клієнта</option></select><span asp-validation-for="ClientId"></span></div>
+<div class="field"><label asp-for="Status"></label><select asp-for="Status" asp-items="Html.GetEnumSelectList<ScooterStatus>()"></select><span asp-validation-for="Status"></span></div>

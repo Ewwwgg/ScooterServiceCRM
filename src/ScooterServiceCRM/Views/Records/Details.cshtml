@@ -1,0 +1,9 @@
+@model IRecord
+@{ ViewData["Title"] = "Перегляд запису"; }
+<section class="page-head"><div><p class="eyebrow">@ViewData["Section"] / #@Model.Id</p><h1>@Model.Title()</h1></div><a class="button primary" asp-action="Edit" asp-route-id="@Model.Id">Змінити</a></section>
+<section class="panel detail">
+<dl>
+@if (Model is Client c) { <dt>Телефон</dt><dd>@(c.Phone ?? "—")</dd><dt>Електронна пошта</dt><dd>@(c.Email ?? "—")</dd> }
+else if (Model is Scooter s) { <dt>Серійний номер</dt><dd>@s.Serial</dd><dt>Власник</dt><dd>@s.Client?.Name</dd><dt>Статус</dt><dd><span class="badge @s.Status">@s.Status.Label()</span></dd> }
+else if (Model is ServiceRequest r) { <dt>Самокат</dt><dd>@r.Scooter?.Model</dd><dt>Клієнт</dt><dd>@r.Scooter?.Client?.Name</dd><dt>Статус</dt><dd><span class="badge @r.Status">@r.Status.Label()</span></dd><dt>Ціна</dt><dd>@r.Price.Money()</dd> }
+</dl><a class="button" asp-action="Index">← До списку</a></section>

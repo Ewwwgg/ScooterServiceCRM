@@ -1,0 +1,13 @@
+@model IRecord
+@{
+    var id = (int)ViewData["RecordId"]!;
+    ViewData["Title"] = id == 0 ? ViewData["NewTitle"] : "Редагувати запис";
+}
+<section class="page-head"><div><p class="eyebrow">@ViewData["Section"]</p><h1>@ViewData["Title"]</h1><p>Заповніть обов’язкові поля форми.</p></div></section>
+<section class="panel form-panel"><form method="post" asp-action="@(id == 0 ? "Create" : "Edit")" asp-route-id="@(id == 0 ? (int?)null : id)">
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+@if (Model is Client client) { <partial name="~/Views/Records/_ClientForm.cshtml" model="client" /> }
+else if (Model is Scooter scooter) { <partial name="~/Views/Records/_ScooterForm.cshtml" model="scooter" /> }
+else if (Model is ServiceRequest request) { <partial name="~/Views/Records/_RequestForm.cshtml" model="request" /> }
+<div class="actions"><button class="button primary" type="submit">Зберегти</button><a class="button" asp-action="Index">Скасувати</a></div>
+</form></section>
